@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f6f3ef;
+  --surface: #ffffff;
+  --text: #1b1b1b;
+  --muted: #5b5b5b;
+  --accent: #ff6b57;
+  --accent-2: #ffa76b;
+  --btn-bg: #1b1b1b;
+  --btn-text: #ffffff;
+  --ring-bg: #f0e6df;
+}
+
+[data-theme='modern'] {
+  --bg: #f6f3ef;
+  --surface: #ffffff;
+  --text: #1b1b1b;
+  --muted: #5b5b5b;
+  --accent: #ff6b57;
+  --accent-2: #ffa76b;
+  --btn-bg: #1b1b1b;
+  --btn-text: #ffffff;
+  --ring-bg: #f0e6df;
+}
+
+[data-theme='classic'] {
+  --bg: #f1efe8;
+  --surface: #fffdf7;
+  --text: #2a1b12;
+  --muted: #6a5546;
+  --accent: #c05b3d;
+  --accent-2: #e1a56a;
+  --btn-bg: #2a1b12;
+  --btn-text: #fff4e6;
+  --ring-bg: #efe4d3;
+}
+
+[data-theme='ghibli'] {
+  --bg: #e9f0e5;
+  --surface: #fefbf4;
+  --text: #2a3d2f;
+  --muted: #556b5c;
+  --accent: #5a8f7b;
+  --accent-2: #d7b36a;
+  --btn-bg: #2a3d2f;
+  --btn-text: #fefbf4;
+  --ring-bg: #dde6d4;
+}
+
+[data-theme='matcha'] {
+  --bg: #eef4ec;
+  --surface: #ffffff;
+  --text: #1f2a22;
+  --muted: #4d5f55;
+  --accent: #5f8f63;
+  --accent-2: #b6d191;
+  --btn-bg: #1f2a22;
+  --btn-text: #f3f9f1;
+  --ring-bg: #dfe9d8;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply font-sans text-[color:var(--text)];
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 10% 15%, color-mix(in srgb, var(--accent) 18%, transparent) 0, transparent 45%),
+    radial-gradient(circle at 90% 20%, color-mix(in srgb, var(--accent-2) 18%, transparent) 0, transparent 40%),
+    radial-gradient(circle at 50% 80%, color-mix(in srgb, var(--accent) 12%, transparent) 0, transparent 35%);
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-display;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 10%, transparent);
+  @apply rounded-2xl shadow-sm;
+}
+
+.btn-primary {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.btn-outline {
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--text);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 80%, transparent);
+  outline-offset: 2px;
+}
+
+.progress-ring {
+  stroke: var(--accent);
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+.progress-track {
+  stroke: var(--ring-bg);
+}
